@@ -1,0 +1,24 @@
+// prisma/schema.prisma
+
+datasource db {
+  provider = "postgresql"
+  url      = env("POSTGRES_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// --- Modified Table: Stores the pair together ---
+model ChatLog {
+  id        String   @id @default(cuid())
+  
+  // We store both sides of the conversation in one record
+  userText  String   // What the user said
+  aiText    String   // What the AI answered
+  
+  sessionId String?  // Optional: to group conversations
+  createdAt DateTime @default(now())
+  
+  @@index([sessionId])
+}
